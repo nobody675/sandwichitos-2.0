@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <!--=====================================================
+                        CONFIGURACIÓN GENERAL
+    ======================================================-->
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SANDWICHITOS | Sistema de Gestión de Ventas</title>
+
+    <meta name="description"
+          content="Sistema de gestión de ventas de SANDWICHITOS">
+
+    <meta name="author"
+          content="SANDWICHITOS">
+
+    <!--=====================================================
+                            ESTILOS
+    ======================================================-->
+
+    <link rel="stylesheet"
+          href="estilos.css">
+
+</head>
+<script>
+
+nfunction actualizarReloj(){ 
+
+n    const fecha =
+        document.getElementById("fechaActual");
+
+n    const hora =
+        document.getElementById("horaActual");
+
+n    const ahora = new Date();
+
+n    if(fecha){
+
+n        fecha.textContent =
+            ahora.toLocaleDateString("es-CO");
+
+n    }
+
+n    if(hora){
+
+n        hora.textContent =
+            ahora.toLocaleTimeString("es-CO");
+
+n    }
+
+n}
+
+nactualizarReloj();
+
+nsetInterval(
+    actualizarReloj,
+    1000
+);
+
+n</script>
+<body>
+
+<!--=====================================================
+                    BARRA SUPERIOR
+======================================================-->
+
+<header class="barra-superior">
+
+n    <div class="logo-barra">
+
+n        🥟
+
+n        <strong>SANDWICHITOS</strong>
+
+n    </div>
+
+n    <div class="usuario-barra">
+
+n        <span id="nombreUsuario">
+
+n            👤 Sofia Ariza
+
+n        </span>
+
+n        <span id="rolUsuario">
+
+n            ADMINISTRADO
+
+n        </span>
+
+n<div class="redes-sociales">
+
+n    <a
+        href="https://www.facebook.com/usuario real"
+        target="_blank"
+        title="Facebook">
+
+n        📘
+
+n    </a>
+
+n    <a
+        href="https://www.instagram.com/usuaruio real"
+        target="_blank"
+        title="Instagram">
+
+n        📸
+
+n    </a>
+
+    <a
+        href="https://www.tiktok.com/@usuario real"
+        target="_blank"
+        title="TikTok">
+
+n        🎵
+
+n    </a>
+    <a
+    href="https://wa.me/3000000000"
+    target="_blank"
+    title="WhatsApp">
+
+n    💬
+
+n</a>
+
+n</div>
+
+n        <button
+            class="btn-salir"
+            onclick="cerrarSesion()">
+
+n            🚪 Cerrar sesión
+
+n        </button>
+
+n    </div>
+
+n</header>
+    <!--=====================================================
+                    CONTENEDOR PRINCIPAL
+    ======================================================-->
+
+n    <main class="contenedor">
+
+n        <!--=====================================================
+                            ENCABEZADO
+        ======================================================-->
+
+n        <header class="encabezado">
+
+n            <div class="logo-contenedor">
+
+n                <img
+                    src="logo.png"
+                    alt="Logo SANDWICHITOS"
+                    class="logo">
+
+n            </div>
+
+n            <div class="titulo-contenedor">
+
+n                <h1>SANDWICHITOS</h1>
+
+n                <p>Sistema de Gestión de Ventas</p>
+
+n            </div>
+
+        </header>
+       <!--=====================================================
+                INFORMACIÓN DEL PEDIDO
+======================================================-->
+
+n<section class="barra-informacion">
+
+n    <div class="info-card">
+
+n        <span class="titulo-info">Pedido N.º</span>
+
+n        <span
+            class="valor-info"
+            id="numeroPedido">
+
+n            0001
+
+n        </span>
+
+n    </div>
+
+n    <div class="info-card">
+
+n        <span class="titulo-info">Fecha</span>
+
+n        <span
+n    
+    class="valor-info"
+    id="fechaActual">
+
+n</span>
+
+n    </div>
+
+n    <div class="info-card">
+
+n        <span class="titulo-info">Hora</span>
+
+n        <span
+    class="valor-info"
+    id="horaActual">
+
+n</span>
+
+n    </div>
+
+n    <div class="info-card">
+
+n        <span class="titulo-info">Estado</span>
+
+n        <span class="estado-pedido">
+
+n            En proceso
+
+n        </span>
+
+n    </div>
+
+</section>
+
+<!--=====================================================
+            INFORMACIÓN DEL CLIENTE
+======================================================-->
+
+<section class="pedido">
+
+n    <h2>👤 Información del Cliente</h2>
+
+n    <div class="fila-formulario">
+
+n        <!-- NOMBRE -->
+
+n        <div class="grupo-formulario">
+
+n            <label for="cliente">
+                Nombre del Cliente
+            </label>
+
+n            <input
+                type="text"
+                id="cliente"
+                placeholder="Ingrese el nombre del cliente"
+                required>
+
+n        </div>
+
+n        <!-- CELULAR -->
+
+n        <div class="grupo-formulario">
+
+n            <label for="telefono">
+                📱 Celular del Cliente
+            </label>
+
+n            <input
+                type="tel"
+                id="telefono"
+                placeholder="Ej. 3001234567"
+                maxlength="10"
+                oninput="validarTelefono()"
+                required>
+
+n            <small
+                id="mensajeTelefono"
+                class="mensaje-validacion">
+            </small>
+
+n        </div>
+
+n        <!-- TIPO CLIENTE -->
+
+        <div class="grupo-formulario">
+
+n            <label for="tipoCliente">
+                👤 Tipo de Cliente
+            </label>
+
+n            <select id="tipoCliente" required>
+
+n                <option value="">
+                    Seleccione...
+                </option>
+
+n                <option value="Estudiante">
+                    🎓 Estudiante
+                </option>
+
+n                <option value="Docente">
+                    👨‍🏫 Docente
+                </option>
+
+n                <option value="Administrativo">
+                    🏢 Administrativo
+                </option>
+
+n                <option value="Acudiente">
+                    👨‍👩‍👧 Acudiente
+                </option>
+
+n            </select>
+
+n        </div>
+
+n        <!-- CURSO -->
+
+n        <div class="grupo-formulario">
+
+n            <label for="curso">
+                📚 Curso
+            </label>
+
+n            <input
+                type="text"
+                id="curso"
+                placeholder="Ej. 1101"
+                required>
+
+n        </div>
+
+n    </div>
+
+</section>
+<!--=====================================================
+                DETALLE DEL PEDIDO
+======================================================-->
+
+<section class="detalle-pedido">
+
+n    <h2>🥪 Detalle del Pedido</h2>
+
+n    <div class="fila-formulario">
+
+n        <div class="grupo-formulario">
+
+n            <label for="producto">
+                Tipos de Sandwich
+
+n            </label>
+
+n          <select id="producto">
+
+n                <option value="7000">
+                    Sandwich corriente ($7.000)
+                </option>
+
+                <option value="5000">
+                    Sandwich vegano ($.5000)
+                </option>
+
+                <option value="15000">
+                    Sandwich super ($15.000)
+                </option>
+             </select>
+
+n        </div>
+
+n        <div class="grupo-formulario">
+
+n            <label for="cantidad">
+                Cantidad
+            </label>
+
+n            <input
+                type="number"
+                id="cantidad"
+                min="1"
+                value="1">
+
+n        </div>
+     
+          <div class="grupo-formulario">
+
+n            <label for="salsa">
+                Salsa
+
+n
+n            </label>
+
+n            <select id="salsa">
+
+n                <option>tomate</option>
+
+n
+n                <option>rosada</option>
+
+n                <option>mayonesa</option>
+
+n                <option>aji</option>
+
+n                <option>ninguna</option>
+
+n            </select>
+
+n        </div>
+    </div>
+
+n</section>
+
+n<!--=====================================================
+                  ADICIONALES
+======================================================-->
+<section class="adicionales">
+
+n    <details>
+
+n        <summary>
+
+n            ➕ Adicionales
+
+n        </summary>
+
+n         <div class="grid-adicionales">
+
+n            <label class="item-extra">
+
+n                <input
+                    type="checkbox"
+                    name="extra"
+                    value="1000">
+
+n                🧀 Queso
+
+n            </label>
+
+n            <label class="item-extra">
+
+n                <input
+                    type="checkbox"
+                    name="extra"
+                    value="1000">
+
+n                🥬 Lechuga
+
+n            </label>
+
+n            <label class="item-extra">
+
+n                <input
+                    type="checkbox"
+                    name="extra"
+                    value="1000">
+
+n                🍗 Pollo
+
+n            </label>
+
+n            <label class="item-extra">
+
+n                <input
+                    type="checkbox"
+                    name="extra"
+                    value="1000">
+
+                🍅 Salsa
+
+n            </label>
+
+n            </label>
+
+n            <label class="item-extra outro">
+
+n                <input
+                    type="checkbox"
+                    id="otroExtra"
+                    onchange="mostrarOtroAdicional()">
+
+n                ✨ Otro adicional
+
+n            </label>
+
+n        </div>
+
+n    </details>
+
+n</section>
+
+n<!--=====================================================
+                ADICIONAL PERSONALIZADO
+======================================================-->
+
+n<section id="personalizado">
+
+n    <div class="fila-formulario">
+
+n        <div class="grupo-formulario">
+
+n            <label for="nombreExtra">
+
+n                Adicional personalizado
+
+            </label>
+
+n            <select
+                id="nombreExtra"
+                onchange="asignarPrecioExtra()">
+
+n                <option value="">
+                    Seleccione...
+                </option>
+
+n                 <option value="2500">
+                    🍫 Nutella
+                </option>
+
+n                <option value="3000">
+                    🍨 Helado
+                </option>
+
+n                <option value="2000">
+                    🥜 Maní Triturado
+                </option>
+
+n                <option value="1500">
+                    🌈 Chispitas
+                </option>
+
+n                <option value="2500">
+                    🍬 Masmelos
+                </option>
+
+n                <option value="3500">
+                    🍓 Frutos Rojos
+                </option>
+     
+            </select>
+
+n        </div>
+
+n        <div class="grupo-formulario">
+
+n            <label for="precioExtra">
+
+n                Precio
+
+n
+            </label>
+
+            <input
+                type="number"
+                id="precioExtra"
+                readonly>
+
+n        </div>
+
+n    </div>
+
+n</section>
+
+n<!--=====================================================
+                RESUMEN EN TIEMPO REAL
+======================================================-->
+
+<section class="resumen-compra">
+
+n    <div class="resumen-header">
+
+n        <h3>🧾 Resumen del Pedido</h3>
+
+n    </div>
+
+    <div id="resumenCompra">
+
+n        <div class="sin-resumen">
+
+n            🥟 Seleccione un producto y pulse
+            "Calcular Total"
+
+n        </div>
+
+n    </div>
+
+</section>
+
+<!--=====================================================
+                ACCIONES DEL PEDIDO
+======================================================-->
+
+<section class="acciones-pedido">
+
+n    <div class="fila-formulario">
+
+        <!-- CALCULAR -->
+
+        <div class="grupo-formulario">
+
+            <button
+                type="button"
+                class="btn-calcular"
+                onclick="calcularPedido()">
+
+                🧮 Calcular Total
+
+            </button>
+
+        </div>
+
+        <!-- MÉTODO DE PAGO -->
+
+        <div class="grupo-formulario">
+
+            <label for="metodoPago">
+
+n                💳 Método de Pago
+
+n            </label>
+
+n            <select id="metodoPago">
+
+n                <option value="Efectivo">
+                    💵 Efectivo
+                </option>
+
+n                <option value="Nequi">
+                    📱 Nequi
+                </option>
+
+n                <option value="Daviplata">
+                    📱 Daviplata
+                </option>
+
+n                <option value="Transferencia">
+                    🏦 Transferencia
+                </option>
+
+n                <option value="Tarjeta">
+                    💳 Tarjeta
+                </option>
+
+n            </select>
+
+n        </div>
+
+n        <!-- REGISTRAR PEDIDO -->
+
+        <div class="grupo-formulario">
+
+n            <button
+                type="button"
+                class="btn-registrar"
+                onclick="realizarPedido()">
+
+n                🛒 Registrar Pedido
+
+n            </button>
+
+n        </div>
+
+n        <!-- LIMPIAR -->
+
+n        <div class="grupo-formulario">
+
+n            <button
+                type="button"
+                class="btn-limpiar"
+                onclick="limpiarFormulario()">
+
+                🗑 Limpiar
+
+            </button>
+
+n        </div>
+
+n    </div>
+
+</section>
+
+n<!--=====================================================
+                RESULTADO DEL PEDIDO
+======================================================-->
+
+n<!--
+
+n<section id="resultado">
+
+n</section>
+
+-->
+
+n<!--=====================================================
+                    DASHBOARD
+======================================================-->
+
+n<section
+    class="dashboard"
+    id="seccionDashboard">
+
+n    <h2>📊 Dashboard Ejecutivo</h2>
+
+n    <div class="dashboard-grid">
+
+n        <!-- PEDIDOS -->
+
+n        <div class="card-dashboard">
+
+n            <h3>🛒 Total Pedidos</h3>
+
+n            <p id="totalPedidos">0</p>
+
+n        </div>
+
+        <!-- VENTAS -->
+
+n        <div class="card-dashboard">
+
+n            <h3>💰 Ventas Totales</h3>
+
+n            <p id="ingresos">$0</p>
+
+n        </div>
+
+        <!-- PENDIENTES -->
+
+n        <div class="card-dashboard">
+
+n            <h3>📦 Pendientes</h3>
+
+n            <p id="pendientesPedidos">0</p>
+
+n        </div>
+
+        <!-- ENTREGADOS -->
+
+n        <div class="card-dashboard">
+
+n            <h3>✅ Entregados</h3>
+
+n            <p id="entregadosPedidos">0</p>
+
+n        </div>
+
+        <!-- PRODUCTO TOP -->
+
+n        <div class="card-dashboard">
+
+n            <h3>🏆 Producto Top</h3>
+
+n            <p id="productoTop">-</p>
+
+n        </div>
+
+        <!-- CLIENTE TOP -->
+
+n        <div class="card-dashboard">
+
+n            <h3>👤 Cliente Frecuente</h3>
+
+n            <p id="clienteTop">-</p>
+
+n        </div>
+
+    </div>
+
+n</section>
+
+n<!--=====================================================
+                    REPORTES
+======================================================-->
+
+n<section
+    class="reportes"
+    id="seccionReportes">
+
+n    <h2>📋 Reportes</h2>
+
+n    <!-- KPIs DEL REPORTE -->
+
+n    <div class="kpi-reportes">
+
+n        <div class="kpi-card">
+
+n            <h3>🛒 Pedidos</h3>
+
+n            <p id="kpiPedidos">0</p>
+
+n        </div>
+
+        <div class="kpi-card">
+
+n            <h3>✅ Entregados</h3>
+
+n            <p id="kpiEntregados">0</p>
+
+n        </div>
+
+n        <div class="kpi-card">
+
+n            <h3>🟠 Pendientes</h3>
+
+n            <p id="kpiPendientes">0</p>
+
+n        </div>
+
+n        <div class="kpi-card">
+
+n            <h3>💰 Ventas</h3>
+
+n            <p id="kpiVentas">$0</p>
+
+        </div>
+
+n    </div>
+
+n    <!-- TABLA DE REPORTES -->
+
+n    <div id="reportes">
+
+n    </div>
+
+n    <!-- RESUMEN EJECUTIVO -->
+
+    <div class="resumen-reportes">
+
+n        <h3>📈 Resumen Ejecutivo</h3>
+
+n        <div class="resumen-grid">
+
+n            <div class="resumen-card">
+
+n                <h4>🏆 Producto Más Vendido</h4>
+
+n                <p id="productoMasVendido">
+                    Sin datos
+                </p>
+
+n            </div>
+
+n            <div class="resumen-card">
+
+n                <h4>💳 Método de Pago Favorito</h4>
+
+n                <p id="metodoPagoTop">
+                    Sin datos
+                </p>
+
+n            </div>
+
+n            <div class="resumen-card">
+
+n                <h4>👤 Cliente Frecuente</h4>
+
+n                <p id="clienteFrecuenteReporte">
+                    Sin datos
+                </p>
+
+n            </div>
+
+n            <div class="resumen-card">
+
+n                <h4>💵 Venta Promedio</h4>
+
+n                <p id="ventaPromedioReporte">
+                    $0
+                </p>
+
+n            </div>
+
+        </div>
+
+n    </div>
+
+n</section>
+</section>
+<!--=====================================================
+                PEDIDOS EN PROCESO
+======================================================-->
+
+<section
+    class="pedidosProceso"
+    id="seccionPedidosProceso">
+
+n    <div class="titulo-seccion">
+
+n        <h2>🍽️ Pedidos en Proceso</h2>
+
+n        <span class="subtitulo-seccion">
+
+n            Seguimiento en tiempo real
+
+n        </span>
+
+n    </div>
+
+n    <div id="listaPedidos">
+
+n        <div class="sin-pedidos">
+
+n            🥟 No hay pedidos registrados.
+
+n        </div>
+
+n    </div>
+
+n</section>
+
+n<!--=====================================================
+            BASE DE DATOS DE CLIENTES
+======================================================-->
+
+<section
+    class="clientes"
+    id="seccionClientes">
+
+n    <div class="titulo-seccion">
+
+n        <h2>👥 Base de Datos de Clientes</h2>
+
+n        <span class="subtitulo-seccion">
+
+n            Clientes frecuentes y fidelización
+
+n        </span>
+
+n    </div>
+
+n    <div id="clientes">
+
+n        <div class="sin-clientes">
+
+n            👑 Los clientes registrados aparecerán aquí automáticamente.
+
+n        </div>
+
+    </div>
+
+n</section>
+
+n<!--=====================================================
+                    BUSCADOR
+======================================================-->
+
+<section class="buscador">
+
+n    <h2>🔍 Buscar Pedido</h2>
+
+n    <input
+        type="text"
+        id="buscar"
+        placeholder="Buscar cliente..."
+        onkeyup="buscarPedido()">
+
+n</section>
+
+n<!--=====================================================
+            HISTORIAL DE PEDIDOS
+======================================================-->
+
+<section
+    class="historial"
+    id="seccionHistorial">
+
+n    <h2>📑 Historial de Pedidos</h2>
+
+n    <div id="historialPedidos">
+
+n    </div>
+
+n</section>
+
+</main>
+
+<!--=====================================================
+                ARCHIVOS JAVASCRIPT
+======================================================-->
+
+<script src="app.js"></script>
+
+<script src="js/utilidades.js"></script>
+
+<script src="js/clientes.js"></script>
+
+<script src="js/caja.js"></script>
+
+<script src="js/pedidos.js"></script>
+
+<script src="js/dashboard.js"></script>
+
+<script src="js/reportes.js"></script>
+
+<script src="js/ticket.js"></script>
+
+<script src="js/login.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+
+</body>
+
+<!--=====================================================
+                    TICKET DE VENTA
+======================================================-->
+
+n<section
+    class="ticket"
+    id="ticket">
+
+n    <div class="ticket-header">
+
+n        <img
+            src="logo.png"
+            alt="SANDWICHITOS"
+            class="ticket-logo">
+
+n        <h2>🥪 SANDWICHITOS </h2>
+
+n        <p>
+            Dulces momentos en cada Sandwich
+        </p>
+
+n    </div>
+
+n    <hr>
+
+n    <div id="contenidoTicket">
+
+n    </div>
+
+n    </section>
+
+n    <!--=========================================
+                CONTENIDO DEL TICKET
+    ==========================================-->
+
+n    <div id="contenidoTicket">
+
+n    </div>
+
+    <!--=========================================
+                ACCIONES DEL TICKET
+    ==========================================-->
+
+n    <div class="ticket-botones">
+
+n        <button onclick="imprimirTicket()">
+
+n            🖨 Imprimir
+
+n        </button>
+
+n        <button onclick="enviarWhatsApp()">
+
+n            📱 WhatsApp
+
+n        </button>
+
+n        <button onclick="enviarCorreo()">
+
+n            📧 Correo
+
+        </button>
+
+n    </div>
+
+</section>
+
+n<!--=====================================================
+                    CAJA DIARIA
+======================================================-->
+
+<section
+    class="caja"
+    id="seccionCaja">
+
+n    <h2>💰 Caja Diaria</h2>
+
+n    <div class="caja-grid">
+
+n        <div class="card-caja">
+
+n            <h3>Estado</h3>
+
+n            <p id="estadoCaja">
+
+n                🔴 Caja Cerrada
+
+n
+            </p>
+
+        </div>
+
+n        <div class="card-caja">
+
+n            <h3>Monto Inicial</h3>
+
+n            <p id="montoInicial">$0</p>
+
+n        </div>
+
+        <div class="card-caja">
+
+The file is long; backup saved. (truncated)
